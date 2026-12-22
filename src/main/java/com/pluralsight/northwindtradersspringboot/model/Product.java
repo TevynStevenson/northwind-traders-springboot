@@ -2,7 +2,7 @@ package com.pluralsight.northwindtradersspringboot.model;
 
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
+
 
 import java.math.BigDecimal;
 
@@ -18,8 +18,9 @@ public class Product {
     @Column(name = "ProductName")
     private String name;
 
-    @Column(name = "CategoryId")
-    private Long category;
+    @ManyToOne
+    @JoinColumn(name = "CategoryId")
+    private Category category;
 
     @Column(name = "UnitPrice")
     private BigDecimal price;
@@ -40,11 +41,11 @@ public class Product {
         this.name = name;
     }
 
-    public Long getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(Long category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 

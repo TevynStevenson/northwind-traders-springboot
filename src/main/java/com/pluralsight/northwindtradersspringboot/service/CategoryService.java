@@ -26,5 +26,23 @@ public class CategoryService {
         return categoryRepository.findById(id);
     }
 
+    public Category createCategory(Category category){
+        return categoryRepository.save(category);
+    }
+
+    public Category updateCategory(Long id, Category category){
+
+        Category existingCategory = categoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category Not Found"));
+
+        existingCategory.setCategoryName(category.getCategoryName());
+
+        return categoryRepository.save(existingCategory);
+    }
+
+    public void deleteCategory(Long id){
+        categoryRepository.deleteById(id);
+    }
+
 
 }
